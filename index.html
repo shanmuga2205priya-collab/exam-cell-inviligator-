@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exam Cell Invigilation Scheduler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Exam Cell Invigilation Scheduler</h1>
+    <p class="subtitle">Manage faculty invigilation duties with ease</p>
+  </header>
+
+  <main class="container">
+    <!-- Left Side: Form -->
+    <section class="left">
+      <h2>Assign Invigilator</h2>
+      <form id="assignForm">
+        <label>Invigilator Name:
+          <input type="text" id="name" required>
+        </label>
+        <label>Date:
+          <input type="date" id="date" required>
+        </label>
+        <label>Start Time:
+          <input type="time" id="startTime" required>
+        </label>
+        <label>Duration (hours):
+          <input type="number" id="duration" min="1" max="6" value="3" required>
+        </label>
+        <label>Room:
+          <input type="text" id="room" required>
+        </label>
+        <label>Subject (optional):
+          <input type="text" id="subject">
+        </label>
+
+        <div class="form-row">
+          <button type="submit" class="btn primary">Add Assignment</button>
+          <button type="button" id="clearForm" class="btn">Clear</button>
+        </div>
+      </form>
+
+      <div class="controls">
+        <button id="autoAssign" class="btn">Auto Assign</button>
+        <button id="exportCSV" class="btn">Export CSV</button>
+        <button id="printSchedule" class="btn">Print</button>
+      </div>
+    </section>
+
+    <!-- Right Side: Schedule Table -->
+    <section class="right">
+      <h2>Schedule</h2>
+      <table id="scheduleTable">
+        <thead>
+          <tr>
+            <th>Invigilator</th>
+            <th>Date</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Duration</th>
+            <th>Room</th>
+            <th>Subject</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Rows will be injected here -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Exam Cell Scheduler © 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
