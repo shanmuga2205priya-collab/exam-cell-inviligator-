@@ -52,9 +52,11 @@
     render(); 
   }
 
+  // ✅ Removed old year/month/date (2000,0,1)
   function computeEnd(start, duration){
     const [h,m] = start.split(':').map(Number);
-    const dt = new Date(2000,0,1,h,m);
+    const dt = new Date();
+    dt.setHours(h, m, 0, 0);
     dt.setHours(dt.getHours() + Number(duration));
     return dt.toTimeString().slice(0,5);
   }
@@ -68,7 +70,7 @@
     const room = form.querySelector('#room').value.trim();
     const subject = form.querySelector('#subject').value.trim();
 
-    if(!name || !date || !start || !duration || !room){ 
+    if(!name || !date || !start || !duration || !room){  
       alert('Please fill required fields'); 
       return; 
     }
@@ -162,3 +164,4 @@
 
   render();
 })();
+
